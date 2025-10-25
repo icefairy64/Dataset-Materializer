@@ -23,7 +23,7 @@ class Materializer:
 
     def _materialize_video(self, source_path: PathLike[str], full_dest_path: PathLike[str], entry: DatasetEntry) -> PathLike[str]:
         target_file_name, ext = splitext(Path(source_path).name)
-        args = ['ffmpeg', '-i', str(source_path), '-c:v', 'libx264', '-preset', 'veryslow']
+        args = ['ffmpeg', '-n', '-i', str(source_path), '-c:v', 'libx264', '-preset', 'veryslow']
 
         if entry.start_time is not None:
             target_file_name += f'_start_{entry.start_time}'

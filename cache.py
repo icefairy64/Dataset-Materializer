@@ -8,12 +8,14 @@ class Cache:
     def load_state(self, file: str | PathLike[str]):
         for line in open(file, 'r').readlines():
             [key, val] = line.split('\t')
-            self.state[key] = val
+            self.state[key] = val.rstrip()
 
     def save_state(self, file: str | PathLike[str]):
         with open(file, 'w') as f:
+            lines = []
             for key in self.state:
-                f.writelines([f'{key}\t{self.state[key]}'])
+                lines.append(f'{key}\t{self.state[key]}')
+            f.writelines(lines)
 
     def has_key(self, key: str):
         return key in self.state
